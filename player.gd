@@ -19,11 +19,11 @@ var camera_rotation: Vector3
 
 func _physics_process(delta: float) -> void:
 	var input_dir = Vector3.ZERO
-	
-	if Input.is_action_pressed("move_back"):
-		input_dir.y -= 1
+
 	if Input.is_action_pressed("move_forward"):
 		input_dir.y += 1
+	if Input.is_action_pressed("move_back"):
+		input_dir.y -= 1
 	if Input.is_action_pressed("move_left"):
 		input_dir.x -= 1
 	if Input.is_action_pressed("move_right"):
@@ -55,11 +55,21 @@ func _physics_process(delta: float) -> void:
 	_update_camera(delta)
 	
 func _input(event: InputEvent) -> void:
+	if event is InputEventMouseMotion:
+		rotation_input -= event.relative.x * mouse_sensitivity
+		tilt_input -= event.relative.y * mouse_sensitivity
+		
 	if event.is_action_pressed("exit"):
 		get_tree().quit()
 
 func _ready() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+	
+	#timer for light increase and decrease
+	add_child(light_timer)
+	light_timer.wait_time = 1
+	light_timer.timeout.connect(_on_light_tick)
+	light_timer.start()
 	
 	
 func _update_camera(delta):
@@ -78,3 +88,22 @@ func _update_camera(delta):
 	
 	rotation_input = 0
 	tilt_input = 0
+	
+	
+#health system
+var max_light: int = 60
+var min_light: int = 0
+var light: int = 10
+var in_light: bool = false
+var light_decrease: int = 1
+var light_increase: int = 3
+
+@onready var light_timer := Timer.new()
+
+func _on_light_tick():
+	if in_light:
+		light = min(light + light_increase, max_light)
+	else:
+		light = max(light - light_decrease, min_light)
+	print(light)
+	

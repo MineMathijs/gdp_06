@@ -1,6 +1,6 @@
 [gd_scene load_steps=4 format=3 uid="uid://crdqxjtnlqiao"]
 
-[ext_resource type="Script" path="res://player.gd" id="1_4flbx"]
+[ext_resource type="Script" uid="uid://d0utjttd4yuve" path="res://player.gd" id="1_4flbx"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_onrkg"]
 
@@ -20,3 +20,5 @@ mesh = SubResource("CapsuleMesh_i3pqv")
 
 [node name="Camera3D" type="Camera3D" parent="Marker3D"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4244132, -0.20534882)
+
+[node name="Pivot" type="Node3D" parent="."]
