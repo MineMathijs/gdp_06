@@ -1,5 +1,4 @@
-extends RigidBody3D
-
+extends StaticBody3D
 
 @export var default_radius: float = 10.0
 @export var radius_when_off: float = 0.0
@@ -23,18 +22,17 @@ func _connect_light_sources():
 	for light in lights:
 		if light == self:
 			continue
-		
-		var light_area := light.find_child("Area3D")
+
+		var light_area: Area3D = light.find_child("Area3D", true)
 		light_area.body_entered.connect(_on_light_entered)
 		light_area.body_exited.connect(_on_light_exited)
-
 
 
 func _on_light_entered(body):
 	if body == self:
 		active_light_sources += 1
 		update_light(true)
-	print(mirror_light.omni_range)
+		print(mirror_light.omni_range)
 
 
 func _on_light_exited(body):
@@ -42,7 +40,7 @@ func _on_light_exited(body):
 		active_light_sources -= 1
 		if active_light_sources <= 0:
 			update_light(false)
-	print(mirror_light.omni_range)
+		print(mirror_light.omni_range)
 
 
 func update_light(state: bool):
@@ -57,4 +55,3 @@ func update_light(state: bool):
 func update_collision_radius(value: float):
 	if collision_shape and collision_shape.shape is SphereShape3D:
 		collision_shape.shape.radius = value
-	

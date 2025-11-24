@@ -1,8 +1,8 @@
 extends OmniLight3D
 
 
-@onready var collision_shape: CollisionShape3D = $Area3D/CollisionShape3D
-@onready var area: Area3D = $Area3D
+@onready var collision_shape: CollisionShape3D = find_child("CollisionShape3D", true)
+@onready var area: Area3D = find_child("Area3D", true)
 
 
 func _ready() -> void:
