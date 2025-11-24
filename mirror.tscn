@@ -61,7 +61,7 @@ transform = Transform3D(5, 0, 0, 0, 5, 0, 0, 0, 5, 0, 0, 0)
 shape = SubResource("ConcavePolygonShape3D_8vi2m")
 
 [node name="Mirror" type="RigidBody3D" parent="." groups=["light_source", "mirrors"]]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 1, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 1, 0)
 script = ExtResource("3_dx1wu")
 
 [node name="MirrorLight" type="OmniLight3D" parent="Mirror"]
@@ -79,4 +79,25 @@ shape = SubResource("SphereShape3D_dx1wu")
 mesh = SubResource("SphereMesh_dx1wu")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Mirror"]
+shape = SubResource("SphereShape3D_p7kto")
+
+[node name="Mirror2" type="RigidBody3D" parent="." groups=["light_source", "mirrors"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14, 1, 0)
+script = ExtResource("3_dx1wu")
+
+[node name="MirrorLight" type="OmniLight3D" parent="Mirror2"]
+light_color = Color(1, 0.41960785, 0, 1)
+omni_range = 5.59
+omni_attenuation = 0.0
+script = ExtResource("1_nk6sm")
+
+[node name="Area3D" type="Area3D" parent="Mirror2/MirrorLight"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Mirror2/MirrorLight/Area3D"]
+shape = SubResource("SphereShape3D_dx1wu")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Mirror2"]
+mesh = SubResource("SphereMesh_dx1wu")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Mirror2"]
 shape = SubResource("SphereShape3D_p7kto")

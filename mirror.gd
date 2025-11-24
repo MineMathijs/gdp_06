@@ -5,12 +5,14 @@ extends RigidBody3D
 @export var radius_when_off: float = 0.0
 var mirror_light: OmniLight3D
 var area: Area3D
+var collision_shape: CollisionShape3D
 var active_light_sources: int = 0
 
 
 func _ready():
-	mirror_light = $MirrorLight
-	area = $MirrorLight/Area3D
+	mirror_light = find_child("MirrorLight", true)
+	area = find_child("Area3D", true)
+	collision_shape = find_child("CollisionShape3D", true)
 	update_light(false)
 	update_collision_radius(radius_when_off)
 	call_deferred("_connect_light_sources")
@@ -22,7 +24,7 @@ func _connect_light_sources():
 		if light == self:
 			continue
 		
-		var light_area := light.get_node("Area3D")
+		var light_area := light.find_child("Area3D")
 		light_area.body_entered.connect(_on_light_entered)
 		light_area.body_exited.connect(_on_light_exited)
 
@@ -53,6 +55,6 @@ func update_light(state: bool):
 
 
 func update_collision_radius(value: float):
-	var shape: SphereShape3D = $MirrorLight/Area3D/CollisionShape3D.shape
-	shape.radius = value
+	if collision_shape and collision_shape.shape is SphereShape3D:
+		collision_shape.shape.radius = value
 	
