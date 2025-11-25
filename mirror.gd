@@ -1,4 +1,4 @@
-extends StaticBody3D
+extends RigidBody3D
 
 @export var default_radius: float = 10.0
 @export var radius_when_off: float = 0.0
@@ -9,9 +9,9 @@ var active_light_sources: int = 0
 
 
 func _ready():
-	mirror_light = find_child("MirrorLight", true)
-	area = find_child("Area3D", true)
-	collision_shape = find_child("CollisionShape3D", true)
+	mirror_light = find_child("MirrorLight", true, true)
+	area = find_child("Area3D", true, true)
+	collision_shape = find_child("CollisionShape3D", true, true)
 	update_light(false)
 	update_collision_radius(radius_when_off)
 	call_deferred("_connect_light_sources")
@@ -29,14 +29,14 @@ func _connect_light_sources():
 
 
 func _on_light_entered(body):
-	if body == self:
+	if is_same(body, self):
 		active_light_sources += 1
 		update_light(true)
 		print(mirror_light.omni_range)
 
 
 func _on_light_exited(body):
-	if body == self:
+	if is_same(body, self):
 		active_light_sources -= 1
 		if active_light_sources <= 0:
 			update_light(false)
@@ -45,11 +45,13 @@ func _on_light_exited(body):
 
 func update_light(state: bool):
 	if state:
-		mirror_light.omni_range = default_radius
+		self.mirror_light.omni_range = default_radius
 		update_collision_radius(default_radius)
+		print(mirror_light.omni_range)
 	else:
-		mirror_light.omni_range = radius_when_off
+		self.mirror_light.omni_range = radius_when_off
 		update_collision_radius(radius_when_off)
+		print(mirror_light.omni_range)
 
 
 func update_collision_radius(value: float):
