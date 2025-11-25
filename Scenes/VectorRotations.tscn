@@ -1,0 +1,170 @@
+[gd_scene load_steps=16 format=3 uid="uid://ct0kle21wn0lm"]
+
+[ext_resource type="Script" uid="uid://ccewwawf6q7vc" path="res://Scripts/PlayerScript_grav.gd" id="1_1bk1b"]
+[ext_resource type="PackedScene" uid="uid://yr324pleap40" path="res://Arrow.blend" id="2_o5a3f"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_1bk1b"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_o5a3f"]
+
+[sub_resource type="Environment" id="Environment_p7apd"]
+
+[sub_resource type="SphereMesh" id="SphereMesh_hlncb"]
+radius = 2.0
+height = 4.0
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_p7apd"]
+custom_solver_bias = 1.0
+radius = 2.0
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_1bk1b"]
+
+[sub_resource type="PrismMesh" id="PrismMesh_1bk1b"]
+
+[sub_resource type="SphereMesh" id="SphereMesh_p7apd"]
+radius = 0.2
+height = 0.4
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_hlncb"]
+albedo_color = Color(1, 0, 0, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_p7apd"]
+albedo_color = Color(0, 0, 1, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_o5b6b"]
+radius = 0.2
+height = 0.4
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ccqny"]
+albedo_color = Color(0, 1, 0, 1)
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_o5b6b"]
+radius = 1.0
+
+[node name="Node3D" type="Node3D"]
+
+[node name="Obstacles" type="Node3D" parent="."]
+
+[node name="Obstacle2" type="Node3D" parent="Obstacles"]
+transform = Transform3D(22.173056, 11.547973, 0, -11.547973, 22.173056, 0, 0, 0, 25, 0, 0, 0)
+
+[node name="Obstacle" type="StaticBody3D" parent="Obstacles/Obstacle2"]
+transform = Transform3D(0.1, 0, 0, 0, 0.1, 0, 0, 0, 0.1, 0, 0.78286505, 0)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Obstacles/Obstacle2/Obstacle"]
+mesh = SubResource("BoxMesh_1bk1b")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Obstacles/Obstacle2/Obstacle"]
+shape = SubResource("BoxShape3D_o5a3f")
+
+[node name="Obstacle3" type="Node3D" parent="Obstacles"]
+transform = Transform3D(24.485601, 4.926112, -1.0902889, -5.0453258, 23.907043, -5.29131, 0, 5.4024706, 24.409288, 0, 0, 0)
+
+[node name="Obstacle" type="StaticBody3D" parent="Obstacles/Obstacle3"]
+transform = Transform3D(0.1, 0, 0, 0, 0.1, 0, 0, 0, 0.099999994, 0, 0.64793587, 0)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Obstacles/Obstacle3/Obstacle"]
+mesh = SubResource("BoxMesh_1bk1b")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Obstacles/Obstacle3/Obstacle"]
+shape = SubResource("BoxShape3D_o5a3f")
+
+[node name="Obstacle" type="Node3D" parent="Obstacles"]
+transform = Transform3D(5, 0, 0, 0, 5, 0, 0, 0, 5, 0, 0, 0)
+
+[node name="Obstacle" type="StaticBody3D" parent="Obstacles/Obstacle"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.1710155, 0)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Obstacles/Obstacle/Obstacle"]
+mesh = SubResource("BoxMesh_1bk1b")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Obstacles/Obstacle/Obstacle"]
+shape = SubResource("BoxShape3D_o5a3f")
+
+[node name="Obstacle4" type="Node3D" parent="Obstacles"]
+transform = Transform3D(24.014082, 6.8105702, -1.3927616, -6.326825, 23.488127, 5.768798, 2.8800864, -5.188826, 24.285404, 0, 0, 0)
+
+[node name="Obstacle" type="StaticBody3D" parent="Obstacles/Obstacle4"]
+transform = Transform3D(0.05, 0, 0, 0, 0.05, 0, 0, 0, 0.05, 0, 0.93534327, 0)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Obstacles/Obstacle4/Obstacle"]
+mesh = SubResource("BoxMesh_1bk1b")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Obstacles/Obstacle4/Obstacle"]
+shape = SubResource("BoxShape3D_o5a3f")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_p7apd")
+
+[node name="Planet" type="StaticBody3D" parent="."]
+transform = Transform3D(5, 0, 0, 0, 5, 0, 0, 0, 5, 0, 0, 0)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Planet"]
+mesh = SubResource("SphereMesh_hlncb")
+skeleton = NodePath("../Origin")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Planet"]
+shape = SubResource("SphereShape3D_p7apd")
+
+[node name="Origin" type="Node3D" parent="Planet"]
+
+[node name="Player_grav" type="CharacterBody3D" parent="." node_paths=PackedStringArray("camera_controller", "origin", "player_marker")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, 11.8711815)
+floor_max_angle = 0.61086524
+script = ExtResource("1_1bk1b")
+speed = 10
+fall_acceleration = 10
+jump_impulse = 10
+mouse_sensitivity = 0.3
+camera_controller = NodePath("PlayerMarker/PlayerCam")
+g_vector = Vector3(1, 0, 0)
+origin = NodePath("../Planet/Origin")
+player_marker = NodePath("PlayerMarker")
+
+[node name="PlayerMarker" type="Node3D" parent="Player_grav"]
+rotation_edit_mode = 2
+
+[node name="PlayerBody" type="MeshInstance3D" parent="Player_grav/PlayerMarker"]
+mesh = SubResource("CapsuleMesh_1bk1b")
+
+[node name="PlayerCam" type="Camera3D" parent="Player_grav/PlayerMarker"]
+rotation_edit_mode = 2
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Player_grav/PlayerMarker/PlayerCam"]
+transform = Transform3D(0.9998477, -0.017452406, 3.8143444e-10, 0, -4.371139e-08, -0.5, 0.017452406, 0.9998477, -2.1852365e-08, 0, 0, 0)
+mesh = SubResource("PrismMesh_1bk1b")
+
+[node name="X_Marker" type="MeshInstance3D" parent="Player_grav/PlayerMarker"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, 0)
+visible = false
+mesh = SubResource("SphereMesh_p7apd")
+skeleton = NodePath("../../..")
+surface_material_override/0 = SubResource("StandardMaterial3D_hlncb")
+
+[node name="Z_Marker" type="MeshInstance3D" parent="Player_grav/PlayerMarker"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1.0000002)
+visible = false
+mesh = SubResource("SphereMesh_p7apd")
+skeleton = NodePath("../..")
+surface_material_override/0 = SubResource("StandardMaterial3D_p7apd")
+
+[node name="Y_marker" type="MeshInstance3D" parent="Player_grav/PlayerMarker"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+visible = false
+mesh = SubResource("SphereMesh_o5b6b")
+skeleton = NodePath("../..")
+surface_material_override/0 = SubResource("StandardMaterial3D_ccqny")
+
+[node name="Collider" type="CollisionShape3D" parent="Player_grav"]
+shape = SubResource("SphereShape3D_o5b6b")
+
+[node name="Pivot" type="Node3D" parent="Player_grav"]
+
+[node name="Arrow" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.1666377, 0)
+visible = false
+
+[node name="Arrow_Model" parent="Arrow" instance=ExtResource("2_o5a3f")]
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(-4.371139e-08, 1, 0, 0.54009354, 2.3608235e-08, 0.841605, 0.841605, 3.678772e-08, -0.54009354, 0, 3.651, 90)
