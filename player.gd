@@ -105,3 +105,4 @@ func _on_light_tick():
 		light = min(light + light_increase, max_light)
 	else:
 		light = max(light - light_decrease, min_light)
+	print(light)
