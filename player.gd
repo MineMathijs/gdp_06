@@ -106,3 +106,45 @@ func _on_light_tick():
 	else:
 		light = max(light - light_decrease, min_light)
 	print(light)
+
+
+#mirror move
+var held_mirror: Node = null
+var max_pickup_range: float = 5.0
+
+
+func _process(delta):
+	if Input.is_action_just_pressed("interact"):
+		if held_mirror:
+			_place_mirror()
+		else:
+			_pick_mirror()
+
+
+func _pick_mirror():
+	var cam := camera_controller
+	if cam == null:
+		print("camera not assigned")
+		return
+	
+	var from = cam.global_transform.origin
+	var to = from + cam.global_transform.basis.z * -max_pickup_range
+	
+	var space = get_world_3d().direct_space_state
+	var query := PhysicsRayQueryParameters3D.new()
+	query.from = from
+	query.to = to
+	query.exclude = [self]
+	
+	var result = space.intersect_ray(query)
+	if result and result.collider.is_in_group("light_source"):
+		held_mirror = result.collider
+		held_mirror.drag(cam)
+		print("picked up mirro")
+
+
+func _place_mirror():
+	if held_mirror:
+		held_mirror.place_mirror()
+		print("placed mirror")
+		held_mirror = null
