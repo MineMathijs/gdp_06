@@ -1,6 +1,7 @@
 extends RigidBody3D
 
 #setup
+
 @export var default_radius: float = 10.0
 @export var radius_when_off: float = 0.0
 var mirror_light: OmniLight3D
@@ -44,7 +45,7 @@ func _on_light_entered(body):
 	if is_same(body, self):
 		active_light_sources += 1
 		update_light(true)
-	print(mirror_light.omni_range)
+		print(mirror_light.omni_range)
 
 
 func _on_light_exited(body):
@@ -52,7 +53,7 @@ func _on_light_exited(body):
 		active_light_sources -= 1
 		if active_light_sources <= 0:
 			update_light(false)
-	print(mirror_light.omni_range)
+		print(mirror_light.omni_range)
 
 
 func update_light(state: bool):
