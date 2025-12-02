@@ -1,0 +1,92 @@
+[gd_scene load_steps=10 format=3 uid="uid://d2fg56l0hibt0"]
+
+[ext_resource type="Script" uid="uid://bw2bmbxcpnubt" path="res://Scripts/PlayerScript_grav.gd" id="1_e587o"]
+
+[sub_resource type="SphereMesh" id="SphereMesh_ujwan"]
+radius = 0.2
+height = 0.4
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_mvqse"]
+albedo_color = Color(1, 0, 0, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_6xi2a"]
+albedo_color = Color(0, 0, 1, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_ylqih"]
+radius = 0.2
+height = 0.4
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_yuvep"]
+albedo_color = Color(0, 1, 0, 1)
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_2mde3"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_pgqv8"]
+radius = 1.0
+
+[sub_resource type="PrismMesh" id="PrismMesh_35erl"]
+
+[node name="Player_grav" type="CharacterBody3D" node_paths=PackedStringArray("camera_controller", "player_marker")]
+script = ExtResource("1_e587o")
+speed = 10
+fall_acceleration = 10
+jump_impulse = 12
+mouse_sensitivity = 0.3
+camera_controller = NodePath("PlayerCam")
+player_marker = NodePath("PlayerMarker")
+
+[node name="X_Marker" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 1, 0, 0)
+visible = false
+mesh = SubResource("SphereMesh_ujwan")
+skeleton = NodePath("../..")
+surface_material_override/0 = SubResource("StandardMaterial3D_mvqse")
+
+[node name="Z_Marker" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0, 0, 1.0000002)
+visible = false
+mesh = SubResource("SphereMesh_ujwan")
+surface_material_override/0 = SubResource("StandardMaterial3D_6xi2a")
+
+[node name="Y_marker" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0, 1, 0)
+visible = false
+mesh = SubResource("SphereMesh_ylqih")
+surface_material_override/0 = SubResource("StandardMaterial3D_yuvep")
+
+[node name="PlayerMarker" type="Node3D" parent="."]
+rotation_edit_mode = 2
+
+[node name="PlayerBody" type="MeshInstance3D" parent="PlayerMarker"]
+mesh = SubResource("CapsuleMesh_2mde3")
+
+[node name="Collider" type="CollisionShape3D" parent="."]
+shape = SubResource("SphereShape3D_pgqv8")
+
+[node name="Pivot" type="Node3D" parent="."]
+
+[node name="X_Marker_cam" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, 0)
+visible = false
+mesh = SubResource("SphereMesh_ujwan")
+skeleton = NodePath("../..")
+surface_material_override/0 = SubResource("StandardMaterial3D_mvqse")
+
+[node name="Z_Marker_cam" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1.0000002)
+visible = false
+mesh = SubResource("SphereMesh_ujwan")
+surface_material_override/0 = SubResource("StandardMaterial3D_6xi2a")
+
+[node name="Y_marker_cam" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+visible = false
+mesh = SubResource("SphereMesh_ylqih")
+surface_material_override/0 = SubResource("StandardMaterial3D_yuvep")
+
+[node name="PlayerCam" type="Camera3D" parent="."]
+rotation_edit_mode = 2
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="PlayerCam"]
+transform = Transform3D(0.9998477, -0.017452406, 3.8143444e-10, 0, -4.371139e-08, -0.5, 0.017452406, 0.9998477, -2.1852365e-08, 0, 0, 0)
+mesh = SubResource("PrismMesh_35erl")

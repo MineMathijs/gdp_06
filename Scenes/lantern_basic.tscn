@@ -1,0 +1,34 @@
+[gd_scene load_steps=6 format=3 uid="uid://dfmbnenf3wtll"]
+
+[ext_resource type="ArrayMesh" uid="uid://c5scpwve78l7s" path="res://Models/Lantern_basic.obj" id="1_rgo58"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_sbjbs"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_rgo58"]
+metallic = 0.39
+metallic_specular = 0.43
+
+[sub_resource type="BoxMesh" id="BoxMesh_m7ry4"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_m7ry4"]
+transparency = 1
+blend_mode = 4
+
+[node name="Lantern" type="StaticBody3D"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("BoxShape3D_sbjbs")
+
+[node name="LanternBasic" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.515, 0, 0, 0, 0.515, 0, 0, 0, 0.515, 0, 0, 0)
+visible = false
+mesh = ExtResource("1_rgo58")
+skeleton = NodePath("")
+surface_material_override/0 = SubResource("StandardMaterial3D_rgo58")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_m7ry4")
+skeleton = NodePath("")
+surface_material_override/0 = SubResource("StandardMaterial3D_m7ry4")
+
+[node name="OmniLight3D" type="OmniLight3D" parent="."]
