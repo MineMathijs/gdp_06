@@ -71,6 +71,11 @@ func _ready() -> void:
 	light_timer.timeout.connect(_on_light_tick)
 	light_timer.start()
 	
+	#progress bar
+	progress_bar.max_value = max_light
+	progress_bar.min_value = min_light
+	progress_bar.value = light
+	
 	
 func _update_camera(delta):
 	
@@ -99,6 +104,7 @@ var light_decrease: int = 1
 var light_increase: int = 3
 
 @onready var light_timer := Timer.new()
+@onready var progress_bar: ProgressBar = $"../CanvasLayer/ProgressBar"
 
 func _on_light_tick():
 	if in_light:
@@ -106,14 +112,24 @@ func _on_light_tick():
 	else:
 		light = max(light - light_decrease, min_light)
 	print(light)
+	$"../CanvasLayer/ProgressBar".set_light_value(light)
+	progress_bar.value = light
+	
+	if light <= 0:
+		die()
 
+
+
+
+func die():
+	get_tree().change_scene_to_file("res://main_menu.tscn")
 
 #mirror move
 var held_mirror: Node = null
 var max_pickup_range: float = 5.0
 
 
-func _process(delta):
+func _process(_delta):
 	if Input.is_action_just_pressed("interact"):
 		if held_mirror:
 			_place_mirror()

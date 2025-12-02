@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://mq2iip44y4xu"
+path="res://.godot/imported/Gentle Lunar.ogg-706b0c303700177809178e4bea1e2fdb.oggvorbisstr"
+
+[deps]
+
+source_file="res://Gentle Lunar.ogg"
+dest_files=["res://.godot/imported/Gentle Lunar.ogg-706b0c303700177809178e4bea1e2fdb.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

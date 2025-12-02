@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://bmhgkk2lv620j"
+path="res://.godot/imported/Gentle Lunar.mp3-49c0d4f99b530574b95edbcf6f45f0fc.mp3str"
+
+[deps]
+
+source_file="res://Gentle Lunar.mp3"
+dest_files=["res://.godot/imported/Gentle Lunar.mp3-49c0d4f99b530574b95edbcf6f45f0fc.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4
