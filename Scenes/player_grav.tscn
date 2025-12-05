@@ -26,7 +26,7 @@ radius = 1.0
 
 [sub_resource type="PrismMesh" id="PrismMesh_35erl"]
 
-[node name="Player_grav" type="CharacterBody3D" node_paths=PackedStringArray("camera_controller", "player_marker")]
+[node name="Player_grav" type="CharacterBody3D" node_paths=PackedStringArray("camera_controller", "player_marker", "light_emitters")]
 script = ExtResource("1_e587o")
 speed = 10
 fall_acceleration = 10
@@ -34,6 +34,7 @@ jump_impulse = 12
 mouse_sensitivity = 0.3
 camera_controller = NodePath("PlayerCam")
 player_marker = NodePath("PlayerMarker")
+light_emitters = [null]
 
 [node name="X_Marker" type="MeshInstance3D" parent="."]
 transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 1, 0, 0)

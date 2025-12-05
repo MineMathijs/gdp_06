@@ -29,8 +29,6 @@ var floorCounter = 12 #simple timer to make the player stick to the floor
 
 #Camera variables
 @export var camera_controller: Camera3D
-var pitch_angle = 0 # around x and z
-var yaw_angle = 0 # around y axis
 @export var tilt_limit_lower := deg_to_rad(-90.0)
 @export var tilt_limit_upper := deg_to_rad(90.0)
 var cam_x= Vector3(1, 0, 0)
@@ -47,9 +45,15 @@ var g_vector_x = Vector3(0.9, 0, 0)
 var g_vector_z = Vector3(0, 0, 1)
 var g_spherical = Vector2(0, 0)
 
+#The player's horizontal (movement) and vertical (jump and grav) movement
+var vel_vertical = Vector3(0, 0, 0)
 
 #The player's node that stores its rotation
 @export var player_marker: Node3D
+
+#Inventory
+var hotslot: Node3D
+var interact_trigger = 0
 
 # other markers
 @onready var X_marker = $X_Marker
@@ -58,34 +62,28 @@ var g_spherical = Vector2(0, 0)
 @onready var X_marker_cam = $X_Marker_cam
 @onready var Z_marker_cam = $Z_Marker_cam
 @onready var Y_marker_cam = $Y_marker_cam
+@onready var global_marker = $"../GlobalMarker"
+
+# Light and HP
+@onready var lightcheck = $lightcheck
+@export var star: StaticBody3D
+@export var light_emitters: Array[Node3D] = []
+var health = 100
 
 #Debug variables
 var roll_angle = 0
 var debug = false
 var rad_angle = PI/2
+var hyper_jump = 0
 
 func _physics_process(delta: float) -> void:
-	
+		
 	g_angle = g_vector_des.angle_to(g_vector) # angle for detecting radical changes in g_vector
-	
-	#var camera_angle_small = g_vector.angle_to(g_vector_des - g_vector_des.project(g_vector.cross(cam_z).normalized()))
-	#var camera_angle_small = g_vector.angle_to(g_vector_des)
-	#var camera_angle_small = cam_z.angle_to(-g_vector_des) - cam_z.angle_to(-g_vector)
-	
-	
-	#cam_z -= (g_vector_des - g_vector_des.project(g_vector.cross(cam_z))).normalized() - g_vector.normalized()
-
-	
-	#Gets the magnitude of the y-component from the previous physics iteration
-	var vel_projected = target_velocity.project(g_vector)
-	var velocity_magn_y = vel_projected.length() * round(vel_projected.normalized().dot(g_vector))
-	
-	
-	
+		
 	# Handle everything with the transferred coordinate axes
 	if IsPointingToOrigin:
 		g_vector_des =  (origin.position - self.position)
-		g_magnitude = 6/sqrt(sqrt(g_vector_des.dot(g_vector_des)))
+		g_magnitude = 0.8/sqrt(sqrt(g_vector_des.dot(g_vector_des)))
 		
 	var camera_vector_small = (g_vector_des - g_vector_des.project(g_vector.cross(cam_z))).normalized() - g_vector.normalized()		
 
@@ -107,73 +105,33 @@ func _physics_process(delta: float) -> void:
 	Y_marker.position = g_vector * 1.2
 	Z_marker.position = -g_vector_z * 1.2
 	X_marker.position = g_vector_x * 1.2
-	
-	# Handle inputs	
-	
+		
 	var input_dir = Vector3.ZERO
 	
 	player_marker.basis.x = g_vector_x
 	player_marker.basis.y = -g_vector
 	player_marker.basis.z = g_vector_z
-	
-	print(g_vector)
-	
-
-		#pitch_angle = cam_z.angle_to(-g_vector)
-		#yaw_angle = (cam_z.project(g_vector_x) + cam_z.project(g_vector_z)).normalized().angle_to(g_vector_z)
-	"""
-	cam_z = Vector3(0, 0, -1).rotated(Vector3(0, 1, 0), yaw_angle).normalized()
-	cam_y = -g_vector
-	cam_z = g_vector_z
-	"""
-	#cam_y = cam_y.rotated(cam_z, (PI - cam_y.angle_to(g_vector))/1000)
-	
 
 
-
-
-
+	"CAMERA BS"
 
 	if g_angle > PI/12:
 		rad_angle = cam_y.angle_to((cam_y.project(g_vector) + cam_y.project(cam_z)).normalized())
-		pitch_angle = PI/2 - cam_z.angle_to(-g_vector)
-		pitch_angle = PI/2 - cam_z.angle_to(-g_vector)
 
-		
-		
-		#syaw_angle = g_vector_z.signed_angle_to((cam_z.project(g_vector_x) + cam_z.project(g_vector_z)).normalized(), g_vector)
-	#if debug == false:
-	#	cam_z = g_vector_z.rotated(g_vector_x, -pitch_angle).normalized().rotated(g_vector, -yaw_angle)
-	#	#Make EVERYTHING depend on cam_z
-	#	cam_y = cam_z.rotated(g_vector.cross(cam_z).normalized(), PI/2).rotated(cam_z, roll_angle)
-	#	cam_x = cam_y.cross(cam_z)
-	
-	#cam_z = cam_z.rotated(cam_z.cross(g_vector).normalized(), -camera_angle_small)
+
 	if camera_vector_small.length() < 0.04:
 		cam_z = (cam_z - camera_vector_small).normalized()
 	cam_z = cam_z.rotated(g_vector, -rotation_input * 0.02)
-	
 	
 	if cam_z.angle_to(-g_vector) > 0.05 and tilt_input < 0:
 		cam_z = cam_z.rotated(cam_z.cross(g_vector).normalized(), tilt_input * 0.02)
 	if cam_z.angle_to(g_vector) > 0.05 and tilt_input > 0:
 		cam_z = cam_z.rotated(cam_z.cross(g_vector).normalized(), tilt_input * 0.02)
-	"""if cam_z.angle_to(-g_vector) < 0.174:
-		cam_z.rotated(cam_z.cross(-g_vector).normalized(), 0.04)
-	if cam_z.angle_to(g_vector) < 0.174:
-		cam_z.rotated(cam_z.cross(g_vector).normalized(), 0.04)"""
 
-	#var cam_y_shouldbe = (cam_y - cam_y.project(cam_z.cross(g_vector).normalized())).normalized() 
 	var cam_y_shouldbe = -g_vector.rotated(cam_z.cross(-g_vector).normalized(), PI/2 - cam_z.angle_to(-g_vector))
 	
-	#cam_y = cam_z.rotated(g_vector.cross(cam_z).normalized(), PI/2).rotated(cam_z, roll_angle) OLD
-	#cam_y = cam_z.rotated(Vector3(0, -1, 0).cross(cam_z).normalized(), PI/2).rotated(cam_z, roll_angle) OLD
-	
-	
 	cam_y = cam_y.rotated(cam_z.cross(cam_y).normalized(), PI/2 - cam_y.angle_to(cam_z))
-	#var y_shouldbe_angle = acos(cam_y.dot(cam_y_shouldbe)/(cam_y.length() * cam_y_shouldbe.length()))
-	#cam_y = cam_y.rotated(cam_z, y_shouldbe_angle)
-	#cam_y = cam_y.rotated(cam_z)
+	
 	if cam_y.signed_angle_to(cam_y_shouldbe, cam_z) > 30 * PI/180:
 		cam_y = cam_y.rotated(cam_z, cam_y.signed_angle_to(cam_y_shouldbe, cam_z)/20)
 	else:
@@ -182,7 +140,7 @@ func _physics_process(delta: float) -> void:
 	cam_x = cam_y.cross(cam_z)
 	
 	
-	
+	"MARKERS"
 	
 	Z_marker_cam.position = cam_z
 	Y_marker_cam.position = cam_y
@@ -193,6 +151,8 @@ func _physics_process(delta: float) -> void:
 	camera_controller.basis.x = cam_x
 	camera_controller.basis.y = cam_y
 	camera_controller.basis.z = cam_z
+	
+	# Handle inputs	
 	
 	if Input.is_action_pressed("move_back"):
 		input_dir += (cam_z.project(g_vector_x) + cam_z.project(g_vector_z)).normalized()
@@ -207,70 +167,74 @@ func _physics_process(delta: float) -> void:
 	if Input.is_action_pressed("move_up_2"):
 		debug = true
 	if Input.is_action_pressed("move_down_2"):
-		debug = false
+		debug = false	
+	if Input.is_action_pressed("interact"):
+		if hotslot == null and interact_trigger == 0:
+			_tractor_beam(cam_z)
+		if interact_trigger == 2:
+			hotslot.get_node_or_null("CollisionShape3D").disabled = false
+			hotslot = null
+			interact_trigger = -1
+	elif interact_trigger == 1 or interact_trigger == -1:
+		interact_trigger += 1
+	if interact_trigger > 0:
+		_move_hotlsot(hotslot)
 
-	
-	
-	#XYZ markers
+	if input_dir == Vector3.ZERO:
+		vel_vertical = vel_vertical.project(g_vector)
 
-	
-	
-	
-	
-	
-		
-	#input_dir = input_dir.rotated(g_vector, yaw_angle)
-	
-	
+
+	vel_vertical += g_vector * g_magnitude
+
 	if not is_on_floor():
-		velocity_magn_y += fall_acceleration * delta * g_magnitude
 		floorCounter -= 1
 	else:
 		floorCounter = 12
+		vel_vertical = Vector3(0, 0, 0)
 	
 	if floorCounter > 0:
 		input_dir /= 2
-	"""
-	if Input.is_action_pressed("move_down") and floorCounter > 0:
-		velocity_magn_y = -jump_impulse * 2
-	"""
-	if Input.is_action_pressed("move_jump") and floorCounter > 0:
-		velocity_magn_y= -jump_impulse
+		
+	if Input.is_action_pressed("shift") and Input.is_action_pressed("move_jump") and floorCounter > 0:
+		print("MI BOMBO")
+		vel_vertical -= g_vector * jump_impulse * 2.5
 		floorCounter = 0
 	
+	if Input.is_action_pressed("move_jump") and floorCounter > 0:
+		vel_vertical -= g_vector * jump_impulse
+		floorCounter = 0
+		
+		
+	
+	
 	target_velocity = input_dir * speed
-	
-	
-	
-	target_velocity += g_vector * velocity_magn_y
+
+	target_velocity += vel_vertical
 	velocity = target_velocity
 	
 	if debug == false:
 		move_and_slide()
 	
-	#pitch_angle = clamp(pitch_angle, -PI/2, PI/2)
-	
-	
-		
-		
-	"""
-	var cam_z = Vector3(0, 0, -1).rotated(Vector3(0, 1, 0), yaw_angle).normalized()
-	cam_z = cam_z.rotated(cam_z.cross(Vector3(0, 1, 0)).normalized(), -pitch_angle).normalized()
-	var cam_y = Vector3(-sin(yaw_angle)*sin(-pitch_angle), -cos(-pitch_angle), -sin(-pitch_angle)*cos(yaw_angle))
-	var cam_x = cam_z.cross(cam_y)
-	"""
-	
-	#camera_controller.basis.x = cam_x
-	#camera_controller.basis.y = cam_y
-	#camera_controller.basis.z = -cam_zo
-	
-	#camera_controller.transform.basis = cam_basis
-
-
 	_update_camera(delta)
+	
+	"Light Functions"
+	
+	if _isinlight(light_emitters) == true:
+		health += 1
+	else:
+		health -= 0.05
+	health = clamp(health, 0, 100)
+	print(health)
+
 
 func _ready() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+	light_emitters.append(star)
+	
+	#add_child(light_timer)
+	#light_timer.wait_time = 1
+	#light_timer.timeout.connect(_on_light_tick)
+	#light_timer.start()
 	
 func _input(event: InputEvent) -> void:
 	if event.is_action_pressed("exit"):
@@ -286,9 +250,154 @@ func _update_camera(delta):
 	mouse_rotation.x += tilt_input * delta
 	mouse_rotation.x = clamp(mouse_rotation.x, tilt_limit_lower, tilt_limit_upper)
 	mouse_rotation.y += rotation_input * delta
-	
-	yaw_angle -= rotation_input * 0.02
-	#pitch_angle -= tilt_input * 0.02
-	
 	rotation_input = 0
 	tilt_input = 0
+
+func _isinlight(light_emitters):
+	var is_in_light = false
+	var space_state = get_world_3d().direct_space_state
+
+	var query := PhysicsRayQueryParameters3D.new()
+	query.collide_with_areas = true
+	query.collide_with_bodies = true
+	query.from = self.position
+	
+	for emitter in light_emitters:
+		
+		#print(" ")
+		#print(emitter)
+		
+		query.to = emitter.position
+		
+		if emitter.get_scene_file_path() == "res://Scenes/satellite.tscn":
+			query.to += emitter.transform.basis.x * 0.8
+			#print((self.position - query.to).angle_to(emitter.transform.basis.x))
+			if (self.position - query.to).angle_to(emitter.transform.basis.x) > 16 * PI/180 and (self.position - query.to).length() > 1	:
+				continue
+		
+		var result := space_state.intersect_ray(query)
+		if not(result.size() > 0):
+			is_in_light = true
+	#print("light: ", is_in_light)
+	return is_in_light
+
+func _tractor_beam(cam_z):
+	var space_state = get_world_3d().direct_space_state
+	var ray := PhysicsRayQueryParameters3D.new()
+	ray.collide_with_areas = true
+	ray.collide_with_bodies = true
+	ray.from = self.position
+	ray.to = self.position - cam_z*50
+	var res = space_state.intersect_ray(ray)
+	if not res.is_empty():
+		res = res.collider
+		#print(res)
+		#If it's far away
+		if res is RigidBody3D:
+			res.apply_impulse(cam_z, Vector3(0, 0, 0))
+			
+		if res.is_in_group("pickup") and (res.position - self.position).length() < 3:
+			hotslot = res
+			hotslot.linear_velocity = Vector3(0, 0, 0)
+			hotslot.angular_velocity = Vector3(0, 0, 0)
+			interact_trigger = 1
+
+func _move_hotlsot(hotslot):
+	var collider = hotslot.get_node_or_null("CollisionShape3D")
+	collider.disabled = true
+	hotslot.position = self.position - cam_z*2 - cam_y * 0.5
+	hotslot.transform.basis.x = -cam_z
+	hotslot.transform.basis.y = cam_y
+	hotslot.transform.basis.z = cam_x
+	#print(collider)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+"""
+#FROM HERE ON ITS JOSEFS STUFF
+	
+#health system
+var max_light: int = 60
+var min_light: int = 0
+var light: int = 10
+var in_light: bool = false
+var light_decrease: int = 1
+var light_increase: int = 3
+
+@onready var light_timer := Timer.new()
+@onready var progress_bar: ProgressBar = $"../CanvasLayer/ProgressBar"
+
+func _on_light_tick():
+	if in_light:
+		light = min(light + light_increase, max_light)
+	else:
+		light = max(light - light_decrease, min_light)
+	#print(light)
+	$"../CanvasLayer/ProgressBar".set_light_value(light)
+	progress_bar.value = light
+	
+	if light <= 0:
+		die()
+
+
+
+
+func die():
+	get_tree().change_scene_to_file("res://main_menu.tscn")
+
+#mirror move
+var held_mirror: Node = null
+var max_pickup_range: float = 5.0
+
+
+func _process(_delta):
+	if Input.is_action_just_pressed("interact"):
+		if held_mirror:
+			_place_mirror()
+		else:
+			_pick_mirror()
+			pass
+
+
+func _pick_mirror():
+	var cam := camera_controller
+	if cam == null:
+		print("camera not assigned")
+		return
+	
+	var from = cam.global_transform.origin
+	var to = from + cam.global_transform.basis.z * -max_pickup_range
+	
+	var space = get_world_3d().direct_space_state
+	var query := PhysicsRayQueryParameters3D.new()
+	query.from = from
+	query.to = to
+	query.exclude = [self]
+	
+	var result = space.intersect_ray(query)
+	if result and result.collider.is_in_group("light_source"):
+		held_mirror = result.collider
+		print(held_mirror)
+		held_mirror.drag(cam)
+		#print("picked up mirror")
+
+
+func _place_mirror():
+	if held_mirror:
+		held_mirror.place_mirror()
+		print("placed mirror")
+		held_mirror = null
+"""

@@ -30,12 +30,6 @@ albedo_color = Color(0, 1, 0, 1)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_o5a3f"]
 
-[sub_resource type="Environment" id="Environment_p7apd"]
-background_energy_multiplier = 0.0
-ambient_light_source = 2
-ambient_light_color = Color(0.050510727, 0.05051077, 0.050510757, 1)
-ambient_light_energy = 1.59
-
 [sub_resource type="SphereMesh" id="SphereMesh_hlncb"]
 radius = 2.0
 height = 4.0
@@ -44,10 +38,16 @@ height = 4.0
 custom_solver_bias = 1.0
 radius = 2.0
 
+[sub_resource type="Environment" id="Environment_p7apd"]
+background_energy_multiplier = 0.0
+ambient_light_source = 2
+ambient_light_color = Color(0.34158427, 0.34158427, 0.3415842, 1)
+ambient_light_energy = 1.59
+
 [node name="Node3D" type="Node3D"]
 
 [node name="Spacecraft" type="StaticBody3D" parent="." node_paths=PackedStringArray("player")]
-transform = Transform3D(0.9999999, 0, 0, 0, 0.9999998, 0, 0, 0, 0.9999999, 94.00098, -14.622221, 234.11444)
+transform = Transform3D(0.9999999, 0, 0, 0, 0.9999998, 0, 0, 0, 0.9999999, 1.229145, -25.507645, 15.207394)
 script = ExtResource("1_o5a3f")
 player = NodePath("../Player_grav")
 
@@ -131,8 +131,17 @@ mesh = SubResource("BoxMesh_1bk1b")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Obstacles/Obstacle4/Obstacle"]
 shape = SubResource("BoxShape3D_o5a3f")
 
-[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
-environment = SubResource("Environment_p7apd")
+[node name="Obstacle5" type="Node3D" parent="Obstacles"]
+transform = Transform3D(24.736694, -3.5717568, -0.5818255, 0, 4.0194254, -24.674767, 3.618835, 24.414888, 3.9770923, 0, 0, 0)
+
+[node name="Obstacle" type="StaticBody3D" parent="Obstacles/Obstacle5"]
+transform = Transform3D(0.29999992, 1.1175871e-08, 1.8626451e-09, 0, 0.32000005, 0, 9.313226e-10, 7.450581e-09, 0.29999998, 0.021366961, 0.41712108, -0.012712888)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Obstacles/Obstacle5/Obstacle"]
+mesh = SubResource("BoxMesh_1bk1b")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Obstacles/Obstacle5/Obstacle"]
+shape = SubResource("BoxShape3D_o5a3f")
 
 [node name="Planet" type="StaticBody3D" parent="."]
 transform = Transform3D(5, 0, 0, 0, 5, 0, 0, 0, 5, 0, 0, 0)
@@ -146,20 +155,17 @@ shape = SubResource("SphereShape3D_p7apd")
 
 [node name="Origin" type="Node3D" parent="Planet"]
 
-[node name="Player_grav" parent="." node_paths=PackedStringArray("origin") instance=ExtResource("1_b8omy")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.6934185, -21.118866, -40.301178)
+[node name="Player_grav" parent="." node_paths=PackedStringArray("origin") groups=["Player"] instance=ExtResource("1_b8omy")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.16424227, 3.7657375, -11.857681)
 floor_max_angle = 1.0471976
+tilt_limit_lower = null
+tilt_limit_upper = null
+g_vector_des = null
+g_magnitude = null
+IsPointingToOrigin = null
 origin = NodePath("../Planet/Origin")
 
-[node name="SpotLight3D" type="SpotLight3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, -1, 8.742278e-08, 0, -8.742278e-08, -1, -1.0473595, 0.3764572, -37.35765)
-visible = false
-light_energy = 16.0
-spot_range = 42.907715
-spot_angle = 33.31754
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_p7apd")
 
-[node name="OmniLight3D" type="OmniLight3D" parent="."]
-transform = Transform3D(100, 0, 0, 0, 100, 0, 0, 0, 100, 0, 0, -121.398926)
-light_energy = 100.0
-light_size = 1.0
-omni_range = 275.6653
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
