@@ -65,17 +65,6 @@ func _input(event: InputEvent) -> void:
 func _ready() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	
-	#timer for light increase and decrease
-	add_child(light_timer)
-	light_timer.wait_time = 1
-	light_timer.timeout.connect(_on_light_tick)
-	light_timer.start()
-	
-	#progress bar
-	progress_bar.max_value = max_light
-	progress_bar.min_value = min_light
-	progress_bar.value = light
-	
 	
 func _update_camera(delta):
 	
@@ -93,74 +82,18 @@ func _update_camera(delta):
 	
 	rotation_input = 0
 	tilt_input = 0
-	
-	
-#health system
-var max_light: int = 60
-var min_light: int = 0
-var light: int = 10
-var in_light: bool = false
-var light_decrease: int = 1
-var light_increase: int = 3
-
-@onready var light_timer := Timer.new()
-@onready var progress_bar: ProgressBar = $"../CanvasLayer/ProgressBar"
-
-func _on_light_tick():
-	if in_light:
-		light = min(light + light_increase, max_light)
-	else:
-		light = max(light - light_decrease, min_light)
-	print(light)
-	$"../CanvasLayer/ProgressBar".set_light_value(light)
-	progress_bar.value = light
-	
-	if light <= 0:
-		die()
 
 
-
-
-func die():
-	get_tree().change_scene_to_file("res://main_menu.tscn")
-
-#mirror move
-var held_mirror: Node = null
-var max_pickup_range: float = 5.0
-
+#interact with stones
+@onready var interact_ray: RayCast3D = $Marker3D/Camera3D/RayCast3D
 
 func _process(_delta):
-	if Input.is_action_just_pressed("interact"):
-		if held_mirror:
-			_place_mirror()
-		else:
-			_pick_mirror()
-
-
-func _pick_mirror():
-	var cam := camera_controller
-	if cam == null:
-		print("camera not assigned")
-		return
+	_handel_interaction()
 	
-	var from = cam.global_transform.origin
-	var to = from + cam.global_transform.basis.z * -max_pickup_range
-	
-	var space = get_world_3d().direct_space_state
-	var query := PhysicsRayQueryParameters3D.new()
-	query.from = from
-	query.to = to
-	query.exclude = [self]
-	
-	var result = space.intersect_ray(query)
-	if result and result.collider.is_in_group("light_source"):
-		held_mirror = result.collider
-		held_mirror.drag(cam)
-		print("picked up mirro")
-
-
-func _place_mirror():
-	if held_mirror:
-		held_mirror.place_mirror()
-		print("placed mirror")
-		held_mirror = null
+func _handel_interaction():
+	if interact_ray.is_colliding():
+		var hit = interact_ray.get_collider()
+		
+		if hit != null and Input.is_action_just_pressed("interact"):
+			if hit.has_method("interact"):
+				hit.interact()
