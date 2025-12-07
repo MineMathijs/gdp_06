@@ -19,11 +19,11 @@ var camera_rotation: Vector3
 
 func _physics_process(delta: float) -> void:
 	var input_dir = Vector3.ZERO
-
-	if Input.is_action_pressed("move_forward"):
-		input_dir.y += 1
+	
 	if Input.is_action_pressed("move_back"):
 		input_dir.y -= 1
+	if Input.is_action_pressed("move_forward"):
+		input_dir.y += 1
 	if Input.is_action_pressed("move_left"):
 		input_dir.x -= 1
 	if Input.is_action_pressed("move_right"):
@@ -41,8 +41,8 @@ func _physics_process(delta: float) -> void:
 		
 		$Pivot.basis = Basis.looking_at(direction, Vector3.UP)
 	
-	target_velocity.x = direction.x * speed
-	target_velocity.z = direction.z * speed
+		target_velocity.x = direction.x * speed
+		target_velocity.z = direction.z * speed
 		
 	if not is_on_floor():
 		target_velocity.y -= (fall_acceleration * delta)
@@ -55,16 +55,19 @@ func _physics_process(delta: float) -> void:
 	_update_camera(delta)
 	
 func _input(event: InputEvent) -> void:
-	if event is InputEventMouseMotion:
-		rotation_input -= event.relative.x * mouse_sensitivity
-		tilt_input -= event.relative.y * mouse_sensitivity
-		
 	if event.is_action_pressed("exit"):
 		get_tree().quit()
 
 func _ready() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	
+		#
+func _unhandled_input(event: InputEvent) -> void:
+	mouse_input = event is InputEventMouseMotion
+	if mouse_input:
+		rotation_input = -event.relative.x * mouse_sensitivity
+		tilt_input = -event.relative.y * mouse_sensitivity
+		
 	
 func _update_camera(delta):
 	
