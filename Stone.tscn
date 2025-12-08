@@ -19,7 +19,7 @@ data = PackedVector3Array(1, 0, 1, -1, 0, 1, 1, 0, -1, -1, 0, 1, -1, 0, -1, 1, 0
 [node name="Platform" type="StaticBody3D" parent="."]
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Platform"]
-transform = Transform3D(100, 0, 0, 0, 100, 0, 0, 0, 100, 0, 0, 0)
+transform = Transform3D(25.881907, 0, 96.59258, 0, 100, 0, -96.59258, 0, 25.881907, 0, 0, 0)
 mesh = SubResource("PlaneMesh_8h3n3")
 skeleton = NodePath("../..")
 
@@ -27,15 +27,15 @@ skeleton = NodePath("../..")
 transform = Transform3D(100, 0, 0, 0, 100, 0, 0, 0, 100, 0, 0, 0)
 shape = SubResource("ConcavePolygonShape3D_deldj")
 
-[node name="Player" parent="." instance=ExtResource("1_ymqyl")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 34, 0)
+
+[node name="Player" parent="." groups=["player"] instance=ExtResource("1_ymqyl")]
+transform = Transform3D(1, 0, 1.7484555e-07, 0, 1, 0, -1.7484555e-07, 0, 1, 0, 1, 0)
 inv = ExtResource("2_yea5i")
 aluminium_item = ExtResource("4_jve5o")
 glass_item = ExtResource("4_qt8eo")
 gold_item = ExtResource("5_2qfnm")
-
-[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 34, 0)
 
 [node name="outcrop" parent="." instance=ExtResource("3_h6aer")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 2)

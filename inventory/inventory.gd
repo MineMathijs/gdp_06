@@ -11,4 +11,9 @@ func insert(item: InvItem):
 	if not empty_slots.is_empty():
 		empty_slots[0].item = item
 	update.emit()
-		
+
+
+func remove_item_at(index: int):
+	if index >= 0 and index < slots.size() and slots[index].item:
+		slots[index].item = null
+		update.emit()
