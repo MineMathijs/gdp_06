@@ -89,11 +89,67 @@ func _update_camera(delta):
 
 func _process(_delta):
 	_handel_interaction()
-	
+
+
 func _handel_interaction():
 	if interact_ray.is_colliding():
-		var hit = interact_ray.get_collider()
+		var target = interact_ray.get_collider()
 		
-		if hit != null and Input.is_action_just_pressed("interact"):
-			if hit.has_method("interact"):
-				hit.interact()
+		if target != null and Input.is_action_just_pressed("interact"):
+			#to break outcrops
+			if target.has_method("interact"):
+				target.interact()
+				return
+			
+			#for inventory system
+			if target.has_method("get_material_name"):
+				store_items(target)
+				return
+
+
+#inventory
+@export var inv: Inv
+@export var aluminium_item: InvItem
+@export var glass_item: InvItem
+@export var gold_item: InvItem
+
+var max_inventory_space: int = 15
+var inventory := {
+	"aluminium": 0,
+	"glass": 0,
+	"gold": 0
+}
+
+
+func store_items(item):
+	if full_inventory():
+		print("inventory is full!, cannot pick up item: ", item.get_material_name())
+		return
+		
+	var name = item.get_material_name()
+	inventory[name] += 1
+	
+	print("picked up: ", name)
+	print("Inventory: ", inventory)
+	
+	var resource_item: InvItem = null
+	
+	match name:
+		"aluminium": resource_item = aluminium_item
+		"glass": resource_item = glass_item
+		"gold": resource_item = gold_item
+	
+	if resource_item:
+		inv.insert(resource_item)
+	item.queue_free()
+
+
+func inventory_space() -> int:
+	var count = 0
+	for key in inventory.keys():
+		count += inventory[key]
+	return count
+
+
+func full_inventory() -> bool:
+	return inventory_space() >= max_inventory_space
