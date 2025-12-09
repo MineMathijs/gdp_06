@@ -3,12 +3,13 @@
 importer="oggvorbisstr"
 type="AudioStreamOggVorbis"
 uid="uid://crivfvjp5eaum"
-path="res://.godot/imported/Gentle Lunar.ogg-fcbcf3e63c826d9dadd2ad6011592a7e.oggvorbisstr"
+path="res://.godot/imported/Gentle Lunar.ogg-706b0c303700177809178e4bea1e2fdb.oggvorbisstr"
 
 [deps]
 
-source_file="res://the-cost-of-life---main-menu/Gentle Lunar.ogg"
-dest_files=["res://.godot/imported/Gentle Lunar.ogg-fcbcf3e63c826d9dadd2ad6011592a7e.oggvorbisstr"]
+source_file="res://Gentle Lunar.ogg"
+dest_files=["res://.godot/imported/Gentle Lunar.ogg-706b0c303700177809178e4bea1e2fdb.oggvorbisstr"]
+
 
 [params]
 

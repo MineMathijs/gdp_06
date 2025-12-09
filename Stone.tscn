@@ -1,0 +1,31 @@
+[gd_scene load_steps=5 format=3 uid="uid://blhyxbnn0bmvo"]
+
+[ext_resource type="PackedScene" uid="uid://crdqxjtnlqiao" path="res://player.tscn" id="1_ymqyl"]
+[ext_resource type="PackedScene" uid="uid://c258acjxgl62y" path="res://outcrop.tscn" id="3_h6aer"]
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_8h3n3"]
+
+[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_deldj"]
+data = PackedVector3Array(1, 0, 1, -1, 0, 1, 1, 0, -1, -1, 0, 1, -1, 0, -1, 1, 0, -1)
+
+[node name="Node3D" type="Node3D"]
+
+[node name="Platform" type="StaticBody3D" parent="."]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Platform"]
+transform = Transform3D(100, 0, 0, 0, 100, 0, 0, 0, 100, 0, 0, 0)
+mesh = SubResource("PlaneMesh_8h3n3")
+skeleton = NodePath("../..")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Platform"]
+transform = Transform3D(100, 0, 0, 0, 100, 0, 0, 0, 100, 0, 0, 0)
+shape = SubResource("ConcavePolygonShape3D_deldj")
+
+[node name="Player" parent="." instance=ExtResource("1_ymqyl")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 34, 0)
+
+[node name="outcrop" parent="." instance=ExtResource("3_h6aer")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 2)

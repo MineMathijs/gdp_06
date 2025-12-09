@@ -90,3 +90,8 @@ shift={
 [physics]
 
 3d/default_gravity_vector=Vector3(0, 0, 0)
+
+[rendering]
+
+lights_and_shadows/directional_shadow/soft_shadow_filter_quality=3
+anti_aliasing/quality/msaa_3d=1

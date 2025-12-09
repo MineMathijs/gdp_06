@@ -78,3 +78,18 @@ func _update_camera(delta):
 	
 	rotation_input = 0
 	tilt_input = 0
+
+
+#interact with stones
+@onready var interact_ray: RayCast3D = $Marker3D/Camera3D/RayCast3D
+
+func _process(_delta):
+	_handel_interaction()
+	
+func _handel_interaction():
+	if interact_ray.is_colliding():
+		var hit = interact_ray.get_collider()
+		
+		if hit != null and Input.is_action_just_pressed("interact"):
+			if hit.has_method("interact"):
+				hit.interact()
