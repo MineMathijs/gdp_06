@@ -89,3 +89,12 @@ layout_mode = 2
 
 [node name="inv_ui_slot15" parent="NinePatchRect/GridContainer" instance=ExtResource("3_10rt1")]
 layout_mode = 2
+
+[node name="drag_icon" type="TextureRect" parent="."]
+visible = false
+layout_mode = 0
+offset_right = 128.0
+offset_bottom = 128.0
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
