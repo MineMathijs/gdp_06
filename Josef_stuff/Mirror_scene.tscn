@@ -1,0 +1,38 @@
+[gd_scene load_steps=7 format=3 uid="uid://brky0jq37ouif"]
+
+[ext_resource type="Script" uid="uid://bdquhwefs0i" path="res://Josef_stuff/mirror.gd" id="1_40v5h"]
+[ext_resource type="Script" uid="uid://c8ssniigrcxaf" path="res://Josef_stuff/Start_light.gd" id="2_ujpic"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_27h2u"]
+
+[sub_resource type="SphereMesh" id="SphereMesh_oo5hj"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_xm11k"]
+emission_enabled = true
+emission = Color(0.80784315, 0.22745098, 0, 1)
+emission_energy_multiplier = 2.35
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_76tft"]
+
+[node name="Mirror" type="RigidBody3D" groups=["light_source", "mirrors"]]
+freeze = true
+freeze_mode = 1
+script = ExtResource("1_40v5h")
+
+[node name="MirrorLight" type="OmniLight3D" parent="."]
+light_color = Color(1, 0.41960785, 0, 1)
+omni_range = 5.59
+omni_attenuation = 0.0
+script = ExtResource("2_ujpic")
+
+[node name="Area3D" type="Area3D" parent="MirrorLight"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="MirrorLight/Area3D"]
+shape = SubResource("SphereShape3D_27h2u")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+mesh = SubResource("SphereMesh_oo5hj")
+surface_material_override/0 = SubResource("StandardMaterial3D_xm11k")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("SphereShape3D_76tft")

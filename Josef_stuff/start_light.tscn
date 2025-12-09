@@ -1,0 +1,19 @@
+[gd_scene load_steps=3 format=3 uid="uid://c7f26g0clt584"]
+
+[ext_resource type="Script" uid="uid://c8ssniigrcxaf" path="res://Josef_stuff/Start_light.gd" id="1_sn73v"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_lvtya"]
+
+[node name="Node3D" type="Node3D"]
+
+[node name="StartLight" type="OmniLight3D" parent="." groups=["light_source"]]
+light_color = Color(1, 0.41960785, 0, 1)
+light_energy = 11.362
+omni_range = 6.331271
+omni_attenuation = 0.0
+script = ExtResource("1_sn73v")
+
+[node name="Area3D" type="Area3D" parent="StartLight"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StartLight/Area3D"]
+shape = SubResource("SphereShape3D_lvtya")

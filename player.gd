@@ -41,8 +41,8 @@ func _physics_process(delta: float) -> void:
 		
 		$Pivot.basis = Basis.looking_at(direction, Vector3.UP)
 	
-		target_velocity.x = direction.x * speed
-		target_velocity.z = direction.z * speed
+	target_velocity.x = direction.x * speed
+	target_velocity.z = direction.z * speed
 		
 	if not is_on_floor():
 		target_velocity.y -= (fall_acceleration * delta)
@@ -61,13 +61,6 @@ func _input(event: InputEvent) -> void:
 func _ready() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	
-		#
-func _unhandled_input(event: InputEvent) -> void:
-	mouse_input = event is InputEventMouseMotion
-	if mouse_input:
-		rotation_input = -event.relative.x * mouse_sensitivity
-		tilt_input = -event.relative.y * mouse_sensitivity
-		
 	
 func _update_camera(delta):
 	
