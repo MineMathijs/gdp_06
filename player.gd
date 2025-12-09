@@ -53,10 +53,22 @@ func _physics_process(delta: float) -> void:
 	velocity = target_velocity
 	move_and_slide()
 	_update_camera(delta)
-	
+
+#inventory
+var inventory_open: bool = false
+
 func _input(event: InputEvent) -> void:
+	#inventory
+	if inventory_open and event is InputEventMouseMotion:
+		return
+		
+	if event is InputEventMouseMotion:
+		rotation_input -= event.relative.x * mouse_sensitivity
+		tilt_input -= event.relative.y * mouse_sensitivity
+		
 	if event.is_action_pressed("exit"):
 		get_tree().quit()
+
 
 func _ready() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
@@ -86,10 +98,65 @@ func _update_camera(delta):
 func _process(_delta):
 	_handel_interaction()
 	
+	if Input.is_action_just_pressed("drop") and hovered_slot_index != -1:
+		print("pressed drop key")
+		drop_hovered_item()
+
+
 func _handel_interaction():
 	if interact_ray.is_colliding():
-		var hit = interact_ray.get_collider()
+		var target = interact_ray.get_collider()
 		
-		if hit != null and Input.is_action_just_pressed("interact"):
-			if hit.has_method("interact"):
-				hit.interact()
+		if target != null and Input.is_action_just_pressed("interact"):
+			#to break outcrops
+			if target.has_method("interact"):
+				target.interact()
+				return
+			
+			#for inventory system
+			if target.has_method("get_material_name"):
+				store_items(target)
+				return
+
+
+#inventory
+@export var inv: Inv
+@export var aluminium_item: InvItem
+@export var glass_item: InvItem
+@export var gold_item: InvItem
+
+var hovered_slot_index: int = -1
+
+
+func store_items(item):
+	var item_name = item.get_material_name()
+	var resource_item: InvItem = null
+	
+	match item_name:
+		"aluminium": resource_item = aluminium_item
+		"glass": resource_item = glass_item
+		"gold": resource_item = gold_item
+	
+	if resource_item:
+		inv.insert(resource_item)
+	item.queue_free()
+
+
+func drop_hovered_item():
+	if hovered_slot_index < 0 or hovered_slot_index >= inv.slots.size():
+		return
+	
+	var slot = inv.slots[hovered_slot_index]
+	if not slot.item:
+		return
+		
+	var item_res: InvItem = slot.item
+	var dropped_scene: PackedScene = item_res.scene
+	
+	inv.remove_item_at(hovered_slot_index)
+	
+	if dropped_scene:
+		var dropped = dropped_scene.instantiate()
+		var spawn_pos = global_transform.origin + -global_transform.basis.z * 2
+		get_tree().current_scene.add_child(dropped)
+		dropped.global_transform.origin = spawn_pos

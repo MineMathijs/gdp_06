@@ -27,9 +27,9 @@ func drop_random_item():
 	var scene_to_spawn = options[randi() % options.size()]
 	
 	var item = scene_to_spawn.instantiate()
-	
-	item.global_transform.origin = global_transform.origin
+
 	get_tree().current_scene.add_child(item)
+	item.global_transform.origin = global_transform.origin
 	
 	#if item is RigidBody3D:
 	#	item.apply_impulse(Vector3(0, 1, 0))
