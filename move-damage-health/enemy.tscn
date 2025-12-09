@@ -1,0 +1,39 @@
+[gd_scene load_steps=6 format=3 uid="uid://c1h118qxiv7sx"]
+
+[ext_resource type="Script" uid="uid://b2optsgavd5r2" path="res://enemy.gd" id="1_7k104"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_7xaro"]
+
+[sub_resource type="SphereMesh" id="SphereMesh_7k104"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_4gyqm"]
+albedo_color = Color(0.012617188, 0.012617188, 0.012617188, 1)
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_7k104"]
+radius = 0.555
+
+[node name="Enemy" type="CharacterBody3D"]
+script = ExtResource("1_7k104")
+MoveSpeed = null
+damage = null
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("SphereShape3D_7xaro")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+mesh = SubResource("SphereMesh_7k104")
+surface_material_override/0 = SubResource("StandardMaterial3D_4gyqm")
+
+[node name="NavigationAgent3D" type="NavigationAgent3D" parent="."]
+
+[node name="Area3D" type="Area3D" parent="."]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D"]
+shape = SubResource("SphereShape3D_7k104")
+
+[node name="Timer" type="Timer" parent="."]
+wait_time = 0.5
+
+[connection signal="body_entered" from="Area3D" to="." method="_on_area_3d_body_entered"]
+[connection signal="body_exited" from="Area3D" to="." method="_on_area_3d_body_exited"]
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

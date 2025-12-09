@@ -3,12 +3,13 @@
 importer="font_data_dynamic"
 type="FontFile"
 uid="uid://dthbqiethgrtm"
-path="res://.godot/imported/earth aircraft universe.ttf-ced0b7e2ac8b26b4eb57014045f8d685.fontdata"
+
+path="res://.godot/imported/earth aircraft universe.ttf-f9cb3e3f570501294064adbf8abdaae6.fontdata"
 
 [deps]
 
-source_file="res://earth aircraft universe.ttf"
-dest_files=["res://.godot/imported/earth aircraft universe.ttf-ced0b7e2ac8b26b4eb57014045f8d685.fontdata"]
+source_file="res://the-cost-of-life---main-menu/earth aircraft universe.ttf"
+dest_files=["res://.godot/imported/earth aircraft universe.ttf-f9cb3e3f570501294064adbf8abdaae6.fontdata"]
 
 [params]
 
