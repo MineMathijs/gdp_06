@@ -2,8 +2,9 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://08y0optbfvgl"
-path.s3tc="res://.godot/imported/icon.svg-218a8f2b3041327d8a5756f3a245f83b.s3tc.ctex"
+uid="uid://bq2gffqn4t4eu"
+path="res://.godot/imported/icon.svg-218a8f2b3041327d8a5756f3a245f83b.ctex"
+
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
