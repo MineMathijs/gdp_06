@@ -1,0 +1,51 @@
+[gd_scene load_steps=6 format=3 uid="uid://dwcrhr8n2ign2"]
+
+[ext_resource type="Script" uid="uid://b8lm4hyulu8dy" path="res://health_bar.gd" id="1_ypcvb"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_n0c2p"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7onog"]
+bg_color = Color(11.706441, 11.706441, 11.706441, 0.99607843)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1g3te"]
+bg_color = Color(0.004019165, 0.004019165, 0.004019165, 1)
+expand_margin_left = 3.0
+expand_margin_top = 3.0
+expand_margin_right = 3.0
+expand_margin_bottom = 3.0
+shadow_color = Color(0, 0, 0, 0.27450982)
+shadow_offset = Vector2(0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_nitio"]
+bg_color = Color(0.83519447, 0, 0.20378351, 1)
+
+[node name="Healthbar" type="ProgressBar"]
+z_index = 1
+offset_left = 31.0
+offset_top = 31.0
+offset_right = 391.0
+offset_bottom = 71.0
+theme_override_styles/background = SubResource("StyleBoxEmpty_n0c2p")
+theme_override_styles/fill = SubResource("StyleBoxFlat_7onog")
+value = 60.0
+show_percentage = false
+script = ExtResource("1_ypcvb")
+
+[node name="DamageBar" type="ProgressBar" parent="."]
+z_index = -1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/background = SubResource("StyleBoxFlat_1g3te")
+theme_override_styles/fill = SubResource("StyleBoxFlat_nitio")
+value = 80.0
+show_percentage = false
+
+[node name="Timer" type="Timer" parent="."]
+wait_time = 0.4
+one_shot = true
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
