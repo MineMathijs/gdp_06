@@ -1,0 +1,81 @@
+[gd_scene load_steps=10 format=3 uid="uid://1fhvx6hn0ld5"]
+
+[ext_resource type="PackedScene" uid="uid://d2fg56l0hibt0" path="res://Scenes/player_grav.tscn" id="1_al7mt"]
+[ext_resource type="Script" uid="uid://brrugw2rqpjwv" path="res://Scripts/TestGravScript.gd" id="2_dx77h"]
+[ext_resource type="Texture2D" uid="uid://08y0optbfvgl" path="res://icon.svg" id="3_5j6rf"]
+
+[sub_resource type="GDScript" id="GDScript_5j6rf"]
+script/source = "extends Camera3D
+
+
+# Called when the node enters the scene tree for the first time.
+func _ready():
+	pass # Replace with function body.
+
+
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+func _process(delta):
+	pass
+"
+
+[sub_resource type="BoxMesh" id="BoxMesh_al7mt"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_dx77h"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_dyof8"]
+albedo_texture = ExtResource("3_5j6rf")
+
+[sub_resource type="Sky" id="Sky_dyof8"]
+
+[sub_resource type="Environment" id="Environment_2ukrh"]
+background_mode = 2
+sky = SubResource("Sky_dyof8")
+
+[node name="TestGravSwitch" type="Node3D"]
+
+[node name="Camera3D" type="Camera3D" parent="."]
+transform = Transform3D(0.99834687, 0, -0.057476792, 0, 1, 0, 0.057476792, 0, 0.99834687, -4.3282747, 3, 10.567434)
+current = true
+script = SubResource("GDScript_5j6rf")
+
+[node name="Player_grav" parent="." node_paths=PackedStringArray("origin") instance=ExtResource("1_al7mt")]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 0, 2.5078316, 0)
+origin = NodePath("../Origin")
+
+[node name="Origin" type="Node3D" parent="."]
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Origin" node_paths=PackedStringArray("player")]
+script = ExtResource("2_dx77h")
+player = NodePath("../../Player_grav")
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="Origin/StaticBody3D"]
+transform = Transform3D(-1, -1.1046701e-05, 0, 1.1046701e-06, -10, 0, 0, 0, 10, 10.25, 6.705, 0)
+mesh = SubResource("BoxMesh_al7mt")
+skeleton = NodePath("../CollisionShape3D")
+
+[node name="CollisionShape3D3" type="CollisionShape3D" parent="Origin/StaticBody3D"]
+transform = Transform3D(-1, -1.1046701e-05, 0, 1.1046701e-06, -10, 0, 0, 0, 10, 10.25, 6.705, 0)
+shape = SubResource("BoxShape3D_dx77h")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="Origin/StaticBody3D"]
+transform = Transform3D(0.04565205, 0.9999976, -0.029436292, -24.999954, 0.001825124, -0.02044798, -0.020394446, 0.0011789365, 24.999977, -9.81521, 12.783266, 0)
+mesh = SubResource("BoxMesh_al7mt")
+skeleton = NodePath("../CollisionShape3D")
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="Origin/StaticBody3D"]
+transform = Transform3D(-1.0927847e-06, 0.99999994, 0, -25, -4.3711385e-08, 0, 0, 0, 25, -9.81521, 12.783266, 0)
+shape = SubResource("BoxShape3D_dx77h")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Origin/StaticBody3D"]
+transform = Transform3D(25, 0, 0, 0, 1, 0, 0, 0, 25, 0, 0, 0)
+material_override = SubResource("StandardMaterial3D_dyof8")
+mesh = SubResource("BoxMesh_al7mt")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Origin/StaticBody3D"]
+transform = Transform3D(25, 0, 0, 0, 1, 0, 0, 0, 25, 0, 0, 0)
+shape = SubResource("BoxShape3D_dx77h")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_2ukrh")
