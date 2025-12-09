@@ -6,12 +6,15 @@ extends Control
 
 var is_open: bool = false
 
+var start_index: int = -1
+
 func _ready():
 	inv.update.connect(update_slots)
 	
 	for i in range(slots.size()):
 		slots[i].slot_index = i
 		slots[i].inv = inv
+		slots[i].connect("slot_clicked", _on_slot_clicked)
 		
 	update_slots()
 	close()
@@ -46,3 +49,31 @@ func close():
 	crosshair.visible = true
 	
 	get_tree().get_first_node_in_group("player").inventory_open = false 
+
+
+func _on_slot_clicked(index):
+	if start_index == -1:
+		if inv.slots[index].item == null:
+			print("empty slot, ignoring")
+			return
+			
+		start_index = index
+		print("start index: ", start_index)
+	else:
+		var end_index = index
+		print("end index: ", end_index)
+		_swap(start_index, end_index)
+		start_index = -1
+
+
+func _swap(start, end):
+	if start == end:
+		print("same slot, not swap")
+		return
+	
+	print("swapping", start, end)
+	var temp = inv.slots[start].item
+	inv.slots[start].item = inv.slots[end].item
+	inv.slots[end].item = temp
+	
+	inv.update.emit()

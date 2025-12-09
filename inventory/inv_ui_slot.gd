@@ -6,6 +6,8 @@ var has_item: bool = false
 var slot_index: int = -1
 var inv: Inv = null
 
+signal slot_clicked(index)
+
 func update(slot: InvSlot):
 	if not slot.item:
 		has_item = false
@@ -17,7 +19,6 @@ func update(slot: InvSlot):
 
 
 func _on_mouse_entered():
-	print("mouse entered, slot: ", slot_index)
 	if has_item:
 		item_visual.visible = false
 		var player = get_tree().get_first_node_in_group("player")
@@ -31,3 +32,7 @@ func _on_mouse_exited():
 		var player = get_tree().get_first_node_in_group("player")
 		if player and player.hovered_slot_index == slot_index:
 			player.hovered_slot_index = -1
+
+func _gui_input(event):
+	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
+		slot_clicked.emit(slot_index)

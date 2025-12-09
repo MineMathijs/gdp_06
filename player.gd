@@ -158,5 +158,5 @@ func drop_hovered_item():
 	if dropped_scene:
 		var dropped = dropped_scene.instantiate()
 		var spawn_pos = global_transform.origin + -global_transform.basis.z * 2
-		dropped.global_transform.origin = spawn_pos
 		get_tree().current_scene.add_child(dropped)
+		dropped.global_transform.origin = spawn_pos
